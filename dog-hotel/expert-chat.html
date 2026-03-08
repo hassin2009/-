@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | الدردشة مع الخبراء</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .experts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px;
+    }
+    .expert-card {
+      background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 30px; text-align: center; transition: var(--transition);
+    }
+    .expert-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .expert-img {
+      width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 3px solid var(--border);
+    }
+    .expert-name { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .expert-role { color: var(--primary); font-size: 0.9rem; font-weight: 700; margin-bottom: 15px; }
+    .expert-status { 
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; background: rgba(0, 255, 100, 0.1); 
+      color: #1a7a3a; padding: 4px 12px; border-radius: 50px; margin-bottom: 20px; font-weight: 700; 
+    }
+    .expert-status::before { content: ''; width: 8px; height: 8px; background: #28c76f; border-radius: 50%; }
+    
+    .chat-container {
+      background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      overflow: hidden; display: none; flex-direction: column; height: 500px; max-width: 800px; margin: 0 auto;
+    }
+    .chat-container.active { display: flex; animation: slide-up 0.5s ease; }
+    .chat-header {
+      padding: 15px 20px; background: var(--bg-alt); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 15px; }
+    .chat-header-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+    .close-chat { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+    .close-chat:hover { color: var(--accent); }
+    
+    .chat-messages { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+    .msg { max-width: 80%; padding: 12px 18px; border-radius: 20px; font-size: 0.95rem; line-height: 1.6; animation: slide-up 0.3s ease; }
+    .msg-expert { background: var(--bg-alt); color: var(--text); border: 1px solid var(--border); border-bottom-right-radius: 5px; align-self: flex-start; }
+    .msg-user { background: var(--primary-glow); color: var(--heading); border: 1px solid var(--primary); border-bottom-left-radius: 5px; align-self: flex-end; }
+    
+    .chat-input-area { padding: 15px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+    .chat-input-area input { flex: 1; padding: 12px 20px; border-radius: 50px; border: 1px solid var(--border); background: var(--bg-alt); color: var(--text); font-family: inherit; font-size: 1rem; outline: none; }
+    .chat-send-btn { width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 1.1rem; cursor: pointer; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-paw">🐾</span><span>Loving <span>Homes</span></span></a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="about.html">عن الفندق</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="booking.html" class="nav-cta">🐕 احجز الآن</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container relative z-10">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> استشارة الخبراء</div>
+      <h1>محادثة الخبراء المباشرة</h1>
+      <p>تحدث مباشرة مع أطبائنا البيطريين ومدربينا المحترفين للحصول على استشارات مخصصة لحالة كلبك.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="experts-grid" id="experts-grid">
+        <!-- Expert 1 -->
+        <div class="expert-card reveal">
+          <img src="./images/تنزيل.jpeg" class="expert-img" alt="د. أحمد محمود">
+          <div class="expert-name">د. أحمد محمود</div>
+          <div class="expert-role">طبيب بيطري أول</div>
+          <div class="expert-status">متاح للدردشة</div>
+          <button class="btn btn-outline btn-sm" onclick="openChat('د. أحمد محمود', 'طبيب بيطري أول', './images/تنزيل.jpeg')">ابدأ المحادثة 💬</button>
+        </div>
+        <!-- Expert 2 -->
+        <div class="expert-card reveal" data-delay="100">
+          <img src="./images/تنزيل (1).jpeg" class="expert-img" alt="سارة عبد الله">
+          <div class="expert-name">سارة عبد الله</div>
+          <div class="expert-role">خبيرة متخصصة في تعديل السلوك</div>
+          <div class="expert-status">متاح للدردشة</div>
+          <button class="btn btn-outline btn-sm" onclick="openChat('سارة عبد الله', 'خبيرة تعديل السلوك', './images/تنزيل (1).jpeg')">ابدأ المحادثة 💬</button>
+        </div>
+        <!-- Expert 3 -->
+        <div class="expert-card reveal" data-delay="200">
+          <img src="./images/تنزيل (2).jpeg" class="expert-img" alt="عمر حسن">
+          <div class="expert-name">عمر حسن</div>
+          <div class="expert-role">أخصائي تغذية وعلاج مائي</div>
+          <div class="expert-status">متاح للدردشة</div>
+          <button class="btn btn-outline btn-sm" onclick="openChat('عمر حسن', 'أخصائي تغذية', './images/تنزيل (2).jpeg')">ابدأ المحادثة 💬</button>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-container" id="expert-chat-window">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <img src="" class="chat-header-img" id="chat-header-img" alt="">
+            <div>
+              <div style="font-weight: 800; color: var(--heading);" id="chat-header-name">الاسم</div>
+              <div style="font-size: 0.8rem; color: var(--primary);" id="chat-header-role">الوظيفة</div>
+            </div>
+          </div>
+          <button class="close-chat" onclick="closeChat()">✕</button>
+        </div>
+        <div class="chat-messages" id="expert-messages">
+          <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="expert-input" placeholder="اكتب رسالتك للخبير..." autocomplete="off">
+          <button class="chat-send-btn" id="expert-send-btn">➔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center">
+      <p>© 2026 <span>Loving Homes</span> — جميع الحقوق محفوظة 🐾</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const grid = document.getElementById('experts-grid');
+    const chatWindow = document.getElementById('expert-chat-window');
+    const messages = document.getElementById('expert-messages');
+    const input = document.getElementById('expert-input');
+    
+    function openChat(name, role, img) {
+      document.getElementById('chat-header-name').textContent = name;
+      document.getElementById('chat-header-role').textContent = role;
+      document.getElementById('chat-header-img').src = img;
+      
+      messages.innerHTML = `<div class="msg msg-expert">أهلاً بك! أنا ${name}. كيف يمكنني مساعدتك بخبرتي اليوم؟</div>`;
+      
+      grid.style.display = 'none';
+      chatWindow.classList.add('active');
+    }
+    
+    function closeChat() {
+      chatWindow.classList.remove('active');
+      setTimeout(() => { grid.style.display = 'grid'; }, 300);
+    }
+    
+    function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg msg-user';
+      userDiv.textContent = text;
+      messages.appendChild(userDiv);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+      
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'msg msg-expert';
+        botDiv.textContent = "شكراً لتواصلك. هذه رسالة آلية لتأكيد استلام استفسارك. سيقوم الخبير بالرد عليك تفصيلياً في أقرب فرصة. يرجى الانتظار...";
+        messages.appendChild(botDiv);
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+    }
+
+    document.getElementById('expert-send-btn').addEventListener('click', handleSend);
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احجز الآن | Loving Homes</title>
+<meta name="description" content="احجز إقامة أو خدمة لكلبك في فندق Loving Homes — نموذج حجز سريع وسهل.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+<body>
+<div id="loader"><div class="loader-paw">🐾</div><div class="loader-text">Loving Homes</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<header id="main-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-paw">🐾</span><span>Loving <span>Homes</span></span></a>
+    <nav><ul class="nav-links" id="nav-links">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="services.html">الخدمات</a></li>
+      <li><a href="about.html">عن الفندق</a></li><li><a href="contact.html">تواصل معنا</a></li>
+      <li><a href="booking.html" class="nav-cta">🐕 احجز الآن</a></li>
+    </ul></nav>
+    <button class="theme-btn" id="theme-toggle">☀️</button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> احجز الآن</div>
+  <h1>📅 نموذج الحجز</h1>
+  <p>خطوات بسيطة لحجز تجربة لا تُنسى لكلبك. سنتواصل معك لتأكيد الموعد خلال 24 ساعة.</p>
+</div>
+
+<!-- BOOKING FORM -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start;">
+      <!-- Side Info -->
+      <div class="reveal">
+        <div class="info-card">
+          <h3>🌟 لماذا Loving Homes؟</h3>
+          <ul class="check-list">
+            <li><span class="check-icon">✦</span><span>تأكيد فوري عبر البريد الإلكتروني</span></li>
+            <li><span class="check-icon">✦</span><span>إلغاء مجاني حتى 24 ساعة قبل الموعد</span></li>
+            <li><span class="check-icon">✦</span><span>فريق جاهز للرد على استفساراتك</span></li>
+            <li><span class="check-icon">✦</span><span>خصم 10% عند الحجز المبكر</span></li>
+          </ul>
+          <div style="margin-top:30px;padding:20px;background:var(--bg-alt);border-radius:var(--radius-sm);border:1px solid var(--border);">
+            <div style="font-size:1.8rem;margin-bottom:10px;">📞</div>
+            <div style="font-weight:800;color:var(--heading);margin-bottom:5px;">تحتاج مساعدة؟</div>
+            <div style="color:var(--primary);font-weight:700;font-size:1.1rem;">+966 50 000 0000</div>
+            <div style="color:var(--text-muted);font-size:0.9rem;margin-top:5px;">متاحون 7 أيام / 24 ساعة</div>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="divider-paw">🐾 🐾 🐾</div>
+          </div>
+          <div style="padding:20px;background:var(--primary-glow);border-radius:var(--radius-sm);border:1px solid var(--border-glow);text-align:center;">
+            <div style="font-size:2rem;margin-bottom:8px;">🎁</div>
+            <div style="font-weight:800;color:var(--heading);font-size:0.95rem;">أول حجز؟</div>
+            <div style="color:var(--primary);font-weight:700;">احصل على استشارة مجانية!</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Main Form -->
+      <div class="reveal">
+        <div class="form-wrap">
+          <div style="margin-bottom:35px;">
+            <div class="section-tag" style="margin-bottom:14px;">📋 بيانات الحجز</div>
+            <h2 style="font-size:1.8rem;margin-bottom:8px;color:var(--heading);">احجز الآن</h2>
+            <p style="color:var(--text-muted);">أكمل البيانات أدناه وسنتواصل معك لتأكيد الحجز.</p>
+          </div>
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ownerName">👤 اسم صاحب الكلب</label>
+                <input type="text" id="ownerName" placeholder="اسمك الكريم" required>
+              </div>
+              <div class="form-group">
+                <label for="dogName">🐕 اسم الكلب</label>
+                <input type="text" id="dogName" placeholder="ما اسم رفيقك؟" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">📧 البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">📱 رقم الهاتف</label>
+                <input type="tel" id="phone" placeholder="+966 5X XXX XXXX" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="service">🎯 الخدمة المطلوبة</label>
+                <select id="service" required>
+                  <option value="">-- اختر الخدمة --</option>
+                  <option>🛏️ إقامة فاخرة</option>
+                  <option>☀️ رعاية يومية</option>
+                  <option>✂️ تجميل وعناية</option>
+                  <option>🎯 تدريب احترافي</option>
+                  <option>🌊 علاج مائي</option>
+                  <option>🌟 باقة متكاملة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="breed">🐩 سلالة الكلب</label>
+                <input type="text" id="breed" placeholder="نوع السلالة">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkin">📅 تاريخ البداية</label>
+                <input type="date" id="checkin" required>
+              </div>
+              <div class="form-group">
+                <label for="checkout">📅 تاريخ النهاية</label>
+                <input type="date" id="checkout">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes">📝 ملاحظات إضافية</label>
+              <textarea id="notes" placeholder="أي معلومات يجب أن نعرفها عن كلبك؟ حساسية، أدوية، تفضيلات..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.1rem;padding:20px;">
+              🐾 أرسل طلب الحجز
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">📋 كيف يعمل الحجز؟</div>
+      <h2 class="section-title">3 خطوات بسيطة</h2>
+    </div>
+    <div class="training-grid">
+      <div class="training-card reveal" data-delay="0">
+        <span class="training-emoji">📝</span>
+        <h3>1. أرسل النموذج</h3>
+        <p>أكمل بيانات الحجز أعلاه وأرسل الطلب في أقل من دقيقة.</p>
+      </div>
+      <div class="training-card reveal" data-delay="100">
+        <span class="training-emoji">📞</span>
+        <h3>2. نتواصل معك</h3>
+        <p>يتصل بك فريقنا خلال 24 ساعة لتأكيد التفاصيل والأسعار.</p>
+      </div>
+      <div class="training-card reveal" data-delay="200">
+        <span class="training-emoji">🐕</span>
+        <h3>3. وصول كلبك</h3>
+        <p>احضر كلبك في الموعد المحدد واستمتع بيوم هادئ بينما نعتني به بكل حب!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">🐾 Loving <span>Homes</span></div><p class="footer-desc">فندقك المفضل لكلبك.</p><div class="social-row" style="margin-top:20px;"><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">💬</a><a href="#" class="social-btn">🐦</a></div></div>
+      <div><div class="footer-title">روابط سريعة</div><ul class="footer-links"><li><a href="index.html">🏠 الرئيسية</a></li><li><a href="services.html">🐶 الخدمات</a></li><li><a href="about.html">ℹ️ عن الفندق</a></li><li><a href="contact.html">📞 تواصل معنا</a></li></ul></div>
+      <div><div class="footer-title">الخدمات</div><ul class="footer-links"><li><a href="accommodation.html">🛏️ إقامة</a></li><li><a href="daycare.html">☀️ رعاية يومية</a></li><li><a href="grooming.html">✂️ تجميل</a></li><li><a href="hydrotherapy.html">🌊 علاج مائي</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 <span>Loving Homes</span> 🐾</p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body></html>

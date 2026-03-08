@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | الكويز الممتع</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-container {
+      background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 50px 40px; text-align: center; max-width: 800px; margin: 0 auto; box-shadow: var(--shadow-sm);
+      position: relative; overflow: hidden;
+    }
+    .quiz-container::before {
+      content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, var(--primary-glow), transparent 60%); pointer-events: none;
+    }
+    .question-text { font-size: 1.6rem; font-weight: 800; color: var(--heading); margin-bottom: 30px; }
+    .options-grid { display: grid; gap: 15px; grid-template-columns: 1fr; margin-bottom: 30px; }
+    .option-btn {
+      background: var(--bg-alt); border: 2px solid var(--border); padding: 18px 25px;
+      border-radius: var(--radius-sm); font-size: 1.1rem; font-weight: 700; color: var(--text);
+      cursor: pointer; transition: all 0.3s; text-align: right; direction: rtl;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--bg-hover); transform: translateX(-5px); }
+    .option-btn.correct { background: rgba(40, 199, 111, 0.15); border-color: #28c76f; color: #28c76f; }
+    .option-btn.wrong { background: rgba(234, 84, 85, 0.15); border-color: #ea5455; color: #ea5455; }
+    .quiz-progress { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; margin-bottom: 20px; }
+    #next-btn { display: none; margin: 0 auto; }
+    
+    .result-view { display: none; animation: slide-up 0.5s ease; }
+    .result-score { font-size: 4rem; font-weight: 900; color: var(--primary); margin-bottom: 10px; line-height: 1; }
+    .result-msg { font-size: 1.2rem; color: var(--heading); margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-paw">🐾</span><span>Loving <span>Homes</span></span></a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="about.html">عن الفندق</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="booking.html" class="nav-cta">🐕 احجز الآن</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container relative z-10">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> اختبر معلوماتك</div>
+      <h1>تحدي المعرفة بالكلاب</h1>
+      <p>اختبر معلوماتك العامة عن الكلاب في هذا الاختبار القصير والممتع!</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container reveal">
+      <div class="quiz-container" id="quiz-box">
+        <!-- Q View -->
+        <div id="q-view">
+          <div class="quiz-progress" id="quiz-progress">السؤال 1 من 5</div>
+          <div class="question-text" id="question-text">جاري التحميل...</div>
+          <div class="options-grid" id="options-grid"></div>
+          <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">السؤال التالي ➔</button>
+        </div>
+        
+        <!-- Result View -->
+        <div class="result-view" id="result-view">
+          <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+          <div class="result-score" id="result-score">0/5</div>
+          <div class="result-msg" id="result-msg">رسالة النتيجة</div>
+          <button class="btn btn-primary" onclick="location.reload()">إعادة الاختبار 🔄</button>
+          <a href="index.html" class="btn btn-outline" style="margin-right: 15px;">العودة للرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center">
+      <p>© 2026 <span>Loving Homes</span> — جميع الحقوق محفوظة 🐾</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const questions = [
+      { q: "ما هي حاسة الكلب الأقوى؟", options: ["البصر", "السمع", "الشم", "التذوق"], answer: 2 },
+      { q: "كم يبلغ متوسط درجة حرارة جسم الكلب الطبيعية؟", options: ["37 درجة", "38.5 درجة", "40 درجة", "36 درجة"], answer: 1 },
+      { q: "ما هو الطعام الذي يُعتبر ساماً جداً للكلاب؟", options: ["الدجاج المطبوخ", "الشوكولاتة", "الجزر", "الأرز"], answer: 1 },
+      { q: "أي سلالة من الكلاب معروفة بأنها الأسرع؟", options: ["الجيرمن شيبرد", "الجراي هاوند (السلوقي)", "البيتبول", "الهاسكي"], answer: 1 },
+      { q: "كيف تبرد الكلاب أجسامها؟", options: ["عن طريق التعرق من الجلد", "من خلال اللهاث والتعرق من مخالبها", "عن طريق شرب الماء فقط", "الكلاب لا تشعر بالحر"], answer: 1 }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let hasAnswered = false;
+
+    const qText = document.getElementById('question-text');
+    const optGrid = document.getElementById('options-grid');
+    const progress = document.getElementById('quiz-progress');
+    const nextBtn = document.getElementById('next-btn');
+
+    function loadQuestion() {
+      hasAnswered = false;
+      const q = questions[currentQ];
+      progress.textContent = `السؤال ${currentQ + 1} من ${questions.length}`;
+      qText.textContent = q.q;
+      optGrid.innerHTML = '';
+      nextBtn.style.display = 'none';
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(index, btn);
+        optGrid.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(index, btn) {
+      if (hasAnswered) return;
+      hasAnswered = true;
+      const correctIndex = questions[currentQ].answer;
+      
+      const allBtns = optGrid.querySelectorAll('.option-btn');
+      if (index === correctIndex) {
+        btn.classList.add('correct');
+        score++;
+      } else {
+        btn.classList.add('wrong');
+        allBtns[correctIndex].classList.add('correct');
+      }
+      
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('q-view').style.display = 'none';
+      const resView = document.getElementById('result-view');
+      resView.style.display = 'block';
+      
+      document.getElementById('result-score').textContent = `${score} / ${questions.length}`;
+      
+      let msg = "";
+      if (score === 5) msg = "ممتاز! أنت خبير حقيقي في الكلاب! 🏆";
+      else if (score >= 3) msg = "أداء رائع! معلوماتك جيدة جداً. 👍";
+      else msg = "لا بأس! هذه فرصة رائعة لتعلم المزيد عن أصدقائنا الأوفياء. 🐶";
+      
+      document.getElementById('result-msg').textContent = msg;
+    }
+
+    // Init
+    loadQuestion();
+  </script>
+</body>
+</html>

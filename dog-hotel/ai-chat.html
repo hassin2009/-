@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | الدردشة مع الذكاء الاصطناعي</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chat-container {
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      overflow: hidden; display: flex; flex-direction: column;
+      height: 600px; max-width: 800px; margin: 0 auto;
+    }
+    .chat-header {
+      padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; font-weight: 800; display: flex; align-items: center; gap: 15px;
+    }
+    .chat-header-icon { font-size: 2rem; background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .chat-messages {
+      flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
+    }
+    .msg { max-width: 80%; padding: 15px 20px; border-radius: 20px; font-size: 0.95rem; line-height: 1.6; animation: slide-up 0.3s ease; }
+    .msg-bot { background: var(--bg-alt); color: var(--text); border: 1px solid var(--border); border-bottom-right-radius: 5px; align-self: flex-start; }
+    .msg-user { background: var(--primary-glow); color: var(--heading); border: 1px solid var(--primary); border-bottom-left-radius: 5px; align-self: flex-end; }
+    .chat-input-area {
+      padding: 20px; border-top: 1px solid var(--border); display: flex; gap: 10px;
+    }
+    .chat-input-area input {
+      flex: 1; padding: 15px 20px; border-radius: 50px; border: 1px solid var(--border);
+      background: var(--bg-alt); color: var(--text); font-family: inherit; font-size: 1rem; outline: none;
+    }
+    .chat-input-area input:focus { border-color: var(--primary); }
+    .chat-send-btn {
+      width: 50px; height: 50px; border-radius: 50%; border: none; background: var(--primary); color: #fff;
+      font-size: 1.2rem; cursor: pointer; transition: transform 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .chat-send-btn:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-paw">🐾</span><span>Loving <span>Homes</span></span></a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="about.html">عن الفندق</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="booking.html" class="nav-cta">🐕 احجز الآن</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container relative z-10">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a> <span>/</span> الذكاء الاصطناعي
+      </div>
+      <h1>المساعد الذكي للكلاب</h1>
+      <p>اسأل مساعدنا الذكي أي سؤال عن العناية بالكلاب، التدريب، أو التغذية واحصل على إجابة فورية.</p>
+    </div>
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section class="section">
+    <div class="container reveal">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-header-icon">🤖</div>
+          <div>
+            <div style="font-size: 1.1rem;">PawBot (المساعد الذكي)</div>
+            <div style="font-size: 0.8rem; opacity: 0.8;">متصل الآن • جاهز للمساعدة</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-bot">مرحباً! أنا PawBot، المساعد الذكي الخاص بـ Loving Homes. كيف يمكنني مساعدتك في العناية بكلبك اليوم؟ 🐶</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="اكتب سؤالك هنا..." autocomplete="off">
+          <button class="chat-send-btn" id="chat-send-btn">➔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (Simplified for brevity, standard links) -->
+  <footer>
+    <div class="container text-center">
+      <p>© 2026 <span>Loving Homes</span> — جميع الحقوق محفوظة 🐾</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send-btn');
+    const messages = document.getElementById('chat-messages');
+
+    function appendMessage(text, isUser) {
+      const div = document.createElement('div');
+      div.className = `msg ${isUser ? 'msg-user' : 'msg-bot'}`;
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, true);
+      input.value = '';
+      
+      // Simple Bot AI
+      setTimeout(() => {
+        let reply = "عذراً، لم أفهم سؤالك بشكل كامل. هل يمكنك التوضيح؟ يمكنك دائماً حجز موعد مع خبير للحصول على مساعدة متخصصة.";
+        if (text.includes('أكل') || text.includes('طعام') || text.includes('تغذية')) {
+          reply = "تغذية الكلب تعتمد على عمره وسلالته. بشكل عام، يُنصح بتقديم وجبتين يومياً للكلاب البالغة من طعام عالي الجودة يحتوي على البروتين.";
+        } else if (text.includes('تدريب') || text.includes('يعض') || text.includes('ينبح')) {
+          reply = "التدريب الإيجابي هو الأفضل! كافئ كلبك عندما يفعل شيئاً جيداً. لدينا خبراء تدريب في الفندق يمكنهم تقديم مساعدة متخصصة.";
+        } else if (text.includes('استحمام') || text.includes('نظافة')) {
+          reply = "يُفضل تحميم الكلب مرة كل شهر، إلا إذا كان متسخاً جداً. لدينا خدمات تجميل (Grooming) ممتازة في الفندق!";
+        } else if (text.includes('حجز') || text.includes('سعر')) {
+          reply = "يمكنك التعرف على أسعارنا وحجز الخدمات من خلال صفحة 'الخدمات' و 'احجز الآن' في القائمة العلوية.";
+        } else if (text.includes('مرحبا') || text.includes('أهلا')) {
+          reply = "أهلاً بك يا صديقي! كيف يمكنني إسعاد رفيقك ذو الأربع أقدام اليوم؟";
+        }
+        appendMessage(reply, false);
+      }, 700);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+  </script>
+</body>
+</html>

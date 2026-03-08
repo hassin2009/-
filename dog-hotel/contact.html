@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا | Loving Homes</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+<body>
+<div id="loader"><div class="loader-paw">🐾</div><div class="loader-text">Loving Homes</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<header id="main-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-paw">🐾</span><span>Loving <span>Homes</span></span></a>
+    <nav><ul class="nav-links" id="nav-links">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="services.html">الخدمات</a></li>
+      <li><a href="about.html">عن الفندق</a></li><li><a href="contact.html">تواصل معنا</a></li>
+      <li><a href="booking.html" class="nav-cta">🐕 احجز الآن</a></li>
+    </ul></nav>
+    <button class="theme-btn" id="theme-toggle">☀️</button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>/</span> تواصل معنا</div>
+  <h1>📞 تواصل معنا</h1>
+  <p>نحن هنا للإجابة على جميع استفساراتك. تواصل معنا عبر أي من قنوات التواصل المتاحة.</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="info-grid">
+      <!-- LEFT: Info -->
+      <div class="reveal">
+        <div class="info-card">
+          <h3>معلومات التواصل</h3>
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">العنوان</div>
+              <div class="info-value">شارع الملك فهد، حي الروضة<br>الرياض، المملكة العربية السعودية</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">الهاتف الرئيسي</div>
+              <div class="info-value">+966 50 000 0000</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+            <div>
+              <div class="info-label">واتساب</div>
+              <div class="info-value">+966 55 000 0000</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div>
+              <div class="info-label">البريد الإلكتروني</div>
+              <div class="info-value">hello@lovinghomes.sa</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">ساعات العمل</div>
+              <div class="info-value">يومياً — 7 صباحاً : 9 مساءً<br><span style="color:var(--primary);font-size:0.85rem;">خدمة طوارئ 24/7</span></div>
+            </div>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="إنستغرام">📸</a>
+            <a href="#" class="social-btn" title="واتساب">💬</a>
+            <a href="#" class="social-btn" title="تويتر">🐦</a>
+            <a href="#" class="social-btn" title="يوتيوب">▶️</a>
+            <a href="#" class="social-btn" title="تيك توك">🎵</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="reveal">
+        <div class="form-wrap">
+          <div style="margin-bottom:30px;">
+            <div class="section-tag" style="margin-bottom:14px;">✉️ أرسل رسالة</div>
+            <h2 style="font-size:1.8rem;margin-bottom:8px;color:var(--heading);">نحب أن نسمع منك!</h2>
+            <p style="color:var(--text-muted);">سنرد على رسالتك في أقرب وقت ممكن، عادةً خلال ساعة.</p>
+          </div>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cName">👤 الاسم الكريم</label>
+                <input type="text" id="cName" placeholder="اسمك" required>
+              </div>
+              <div class="form-group">
+                <label for="cEmail">📧 البريد الإلكتروني</label>
+                <input type="email" id="cEmail" placeholder="example@email.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cPhone">📱 رقم الهاتف</label>
+                <input type="tel" id="cPhone" placeholder="+966 5X ...">
+              </div>
+              <div class="form-group">
+                <label for="cSubject">📋 موضوع الرسالة</label>
+                <select id="cSubject">
+                  <option value="">-- اختر الموضوع --</option>
+                  <option>استفسار عن حجز</option>
+                  <option>استفسار عن الأسعار</option>
+                  <option>شكوى أو اقتراح</option>
+                  <option>التوظيف</option>
+                  <option>أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cMsg">💬 رسالتك</label>
+              <textarea id="cMsg" placeholder="اكتب رسالتك هنا..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.1rem;padding:20px;">
+              📨 إرسال الرسالة
+            </button>
+          </form>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.4844538484!2d46.6810!3d24.6877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQxJzE1LjciTiA0NsKwNDAnNTEuNiJF!5e0!3m2!1sar!2ssa!4v1620000000000!5m2!1sar!2ssa"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="موقع Loving Homes على الخريطة"
+            style="filter:var(--map-filter, grayscale(30%) contrast(1.1));">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">❓ أسئلة شائعة</div>
+      <h2 class="section-title">أسئلة يسألها الجميع</h2>
+    </div>
+    <div style="max-width:800px;margin:40px auto 0;" class="reveal">
+      <div id="faq-list">
+        <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;overflow:hidden;">
+          <button class="faq-btn" style="width:100%;padding:22px 25px;background:transparent;border:none;text-align:right;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;color:var(--heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <span>هل يمكنني زيارة كلبي أثناء إقامته؟</span><span class="faq-arrow" style="color:var(--primary);font-size:1.2rem;transition:transform 0.3s;">↓</span>
+          </button>
+          <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 25px;color:var(--text-muted);line-height:1.85;font-size:0.97rem;">
+            نعم! يمكنك زيارة كلبك في أي وقت خلال ساعات العمل (7ص–9م). نشجع الزيارات لأنها تريح كلبك وتطمئنك.
+          </div>
+        </div>
+        <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;overflow:hidden;">
+          <button class="faq-btn" style="width:100%;padding:22px 25px;background:transparent;border:none;text-align:right;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;color:var(--heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <span>هل تتوفر كاميرات لمتابعة كلبي بث مباشر؟</span><span class="faq-arrow" style="color:var(--primary);font-size:1.2rem;transition:transform 0.3s;">↓</span>
+          </button>
+          <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 25px;color:var(--text-muted);line-height:1.85;font-size:0.97rem;">
+            بالتأكيد! جميع مناطق الإقامة والنشاط مغطاة بكاميرات مراقبة عالية الدقة يمكنك مشاهدتها عبر التطبيق المخصص.
+          </div>
+        </div>
+        <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;overflow:hidden;">
+          <button class="faq-btn" style="width:100%;padding:22px 25px;background:transparent;border:none;text-align:right;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;color:var(--heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <span>ما اللوازم التي يجب إحضارها مع الكلب؟</span><span class="faq-arrow" style="color:var(--primary);font-size:1.2rem;transition:transform 0.3s;">↓</span>
+          </button>
+          <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 25px;color:var(--text-muted);line-height:1.85;font-size:0.97rem;">
+            يكفي إحضار نسخة من التطعيمات وأي دواء يأخذه كلبك. نوفر كل شيء آخر — طعام، فراش، ألعاب، وأكثر!
+          </div>
+        </div>
+        <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;overflow:hidden;">
+          <button class="faq-btn" style="width:100%;padding:22px 25px;background:transparent;border:none;text-align:right;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;color:var(--heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <span>هل يقبل الفندق جميع سلالات الكلاب؟</span><span class="faq-arrow" style="color:var(--primary);font-size:1.2rem;transition:transform 0.3s;">↓</span>
+          </button>
+          <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 25px;color:var(--text-muted);line-height:1.85;font-size:0.97rem;">
+            نعم! نقبل جميع السلالات والأحجام. لدينا مناطق مخصصة للكلاب الكبيرة والصغيرة لضمان راحة الجميع.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container reveal" style="position:relative;z-index:2;text-align:center;">
+    <h2 class="section-title">لا تتردد في التواصل معنا!</h2>
+    <p class="section-subtitle">فريقنا جاهز للإجابة على جميع استفساراتك وحجز أفضل تجربة لكلبك.</p>
+    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+      <a href="booking.html" class="btn btn-primary">🐾 احجز الآن</a>
+      <a href="tel:+966500000000" class="btn btn-white">📞 اتصل بنا</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">🐾 Loving <span>Homes</span></div><p class="footer-desc">فندقك المفضل لكلبك. رعاية متكاملة منذ 2012.</p><div class="social-row" style="margin-top:20px;"><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">💬</a><a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">▶️</a></div></div>
+      <div><div class="footer-title">روابط سريعة</div><ul class="footer-links"><li><a href="index.html">🏠 الرئيسية</a></li><li><a href="services.html">🐶 الخدمات</a></li><li><a href="about.html">ℹ️ عن الفندق</a></li><li><a href="booking.html">📅 احجز الآن</a></li></ul></div>
+      <div><div class="footer-title">الخدمات</div><ul class="footer-links"><li><a href="accommodation.html">🛏️ إقامة</a></li><li><a href="daycare.html">☀️ رعاية يومية</a></li><li><a href="grooming.html">✂️ تجميل</a></li><li><a href="training.html">🎯 تدريب</a></li><li><a href="hydrotherapy.html">🌊 علاج مائي</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 <span>Loving Homes</span> — جميع الحقوق محفوظة 🐾</p></div>
+  </div>
+</footer>
+
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.nextElementSibling;
+    const arrow = btn.querySelector('.faq-arrow');
+    const isOpen = body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+    // Close all
+    document.querySelectorAll('.faq-body').forEach(b => { b.style.maxHeight = '0'; b.style.paddingBottom = '0'; b.style.paddingTop = '0'; });
+    document.querySelectorAll('.faq-arrow').forEach(a => { a.style.transform = ''; });
+    if (!isOpen) {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      body.style.paddingBottom = '20px';
+      body.style.paddingTop = '5px';
+      arrow.style.transform = 'rotate(180deg)';
+    }
+  });
+});
+</script>
+<script src="script.js"></script>
+</body></html>
